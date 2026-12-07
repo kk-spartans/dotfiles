@@ -30,7 +30,7 @@
 
     imports = [
       ./hyprshot.nix
-      ./vicinae.nix
+      # ./vicinae.nix # replaced by reckoner (launcher/clipboard/emoji)
       ./hypridle.nix
 
       ./hypr/binds.nix
@@ -39,9 +39,10 @@
       ./hypr/rules.nix
       # ./hypr/plugins.nix
 
-      ./waybar/waybar.nix
-      ./wallpaper/wallpaper.nix
-      ./swaync/swaync.nix
+      ./reckoner/reckoner.nix
+      # ./waybar/waybar.nix # replaced by reckoner's Bar
+      # ./wallpaper/wallpaper.nix # replaced by reckoner's wallpaper layer (kills the awww spotify-art wall)
+      # ./swaync/swaync.nix # replaced by reckoner's notification server
       ./snappy-switcher/snappy-switcher.nix
       ./ie-r/ie-r.nix
       ./hyprlock/hyprlock.nix
