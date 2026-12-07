@@ -1,7 +1,19 @@
 {
   description = "nixos";
+
+  nixConfig = {
+    extra-substituters = [
+      "https://herdr.cachix.org"
+      "https://nix-community.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "herdr.cachix.org-1:3nH7IStRsS0ASfdonA0DCRR2ZrSCeWitZ7Kwew0cR4I="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+  };
+
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=master";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     discord-cli = {
       url = "github:kk-spartans/discord-cli";
@@ -124,10 +136,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Official packaging of herdr's prebuilt release binaries, cached on
+    # herdr.cachix.org (see nixConfig above), instead of ogulcancelik/herdr
+    # which builds from source with no binary cache.
+    # Deliberately NOT following nixpkgs: the cache is published against
+    # herdr-nix's own pinned nixpkgs, so following ours changes the
+    # derivation hash and every build misses the cache.
     herdr = {
-      url = "github:ogulcancelik/herdr";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
+      url = "github:herdrdev/herdr-nix";
     };
 
     disko = {

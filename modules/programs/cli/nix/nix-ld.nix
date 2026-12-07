@@ -45,7 +45,7 @@
         atk
         pulseaudio
         alsa-lib
-        pcre
+        pcre2 # pcre (PCRE1) was removed from nixpkgs as EOL; pcre2 is its successor
         elfutils
         libffi
         dbus
