@@ -135,6 +135,7 @@ for path in \
   "$HOME/.bun/install/cache" \
   "$HOME/.npm/_cacache" \
   "$HOME/.npm/_npx" \
+  "$HOME/.gradle" \
   "$HOME/.codex/.tmp" \
   "$HOME/.codex/cache" \
   "$HOME/.agent-browser/tmp" \
