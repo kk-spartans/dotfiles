@@ -833,11 +833,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796789190,
-        "narHash": "sha256-1ekdrmP4KRlZDhVzS1w9MiKk6rHYU0WHsuRT4Q41cdM=",
+        "lastModified": 1796963641,
+        "narHash": "sha256-KP0xTInqZlSq27b4gC8oLOvjVfAPLBYyKR069eG937k=",
         "owner": "kk-spartans",
         "repo": "nix-packages",
-        "rev": "77db0f017b24d574630b878ca3ec59704fcc95e5",
+        "rev": "1dd85297fb4a5490bd2e006de043e1cd3da1cee6",
         "type": "github"
       },
       "original": {
