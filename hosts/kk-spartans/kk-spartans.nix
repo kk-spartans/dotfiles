@@ -66,6 +66,18 @@
         }
       );
     })
+    # llama-cpp 1.1.1 (from nixpkgs master via nix-packages) crashes on CPUs
+    # without AVX2 (Illegal instruction during npm run build). This build host
+    # lacks AVX2, so skip the crashing npm frontend build until nix-packages
+    # follows root's nixpkgs which has a working llama-cpp version.
+    (final: prev: {
+      llama-cpp = prev.llama-cpp.overrideAttrs (old: {
+        preConfigure = "";
+        postInstall = (old.postInstall or "") + ''
+          echo "skipping npm build for llama-cpp (no AVX2 on this host)"
+        '';
+      });
+    })
   ];
 
   boot.kernelParams = [ "resume=/dev/disk/by-label/swap" ];

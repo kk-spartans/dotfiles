@@ -30,6 +30,9 @@
       cage
       fkill
       discrawl
+      (writeShellScriptBin "python3" ''
+        exec ${uv}/bin/uvx python "$@"
+      '')
     ]
     ++ lib.optionals (!minimal) [
       terminal-browser
