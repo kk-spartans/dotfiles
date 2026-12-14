@@ -97,7 +97,13 @@ in
         };
       };
 
-      boot.initrd.kernelModules = [ "nvidia" ];
+      # NOTE: do not add "nvidia" to boot.initrd.kernelModules. With
+      # NVreg_PreserveVideoMemoryAllocations=1 the driver loaded in the
+      # initrd refuses pci_pm_freeze (-EIO) during hibernate resume because
+      # nothing runs the /proc/driver/nvidia/suspend handshake there, so
+      # resume always aborts ("Failed to load image, recovering") and the
+      # machine cold-boots. This is a hybrid Intel+NVIDIA laptop (Intel
+      # drives the display), so early-loading NVIDIA buys nothing.
       environment.systemPackages = with pkgs.cudaPackages; [
         cudatoolkit
         cuda_nvcc

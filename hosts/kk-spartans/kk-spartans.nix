@@ -24,6 +24,13 @@
     caCertificate = ./../../certs/spartans-root.crt;
   };
 
+  services.sunshine = {
+    enable = true;
+    autoStart = false;
+    capSysAdmin = true;
+    openFirewall = true;
+  };
+
   # nixpkgs' patch-nupkgs runs patchelf on every ELF in every NuGet package,
   # including foreign-architecture binaries (naps2 pulls in arm64 runtimes)
   # and binaries that patchelf 0.19 aborts on (the protoc in Grpc.Tools).
@@ -109,6 +116,10 @@
     package = pkgs.waydroid-nftables;
   };
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
   home-manager.users.kk-spartans.home.packages = [ pkgs.kiwix-tools ];
   home-manager.users.kk-spartans.wayland.windowManager.hyprland.settings = {
     monitor = [

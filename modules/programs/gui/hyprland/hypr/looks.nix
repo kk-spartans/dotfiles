@@ -80,6 +80,14 @@
         force_default_wallpaper = -1;
         disable_hyprland_logo = false;
       };
+
+      # Displays are 8-bit (XRGB8888); never auto-enable HDR/wide gamut for
+      # fullscreen apps, which triggers "wide color gamut is enabled but
+      # the display is not in 10-bit mode".
+      render = {
+        cm_enabled = false;
+        cm_auto_hdr = 0;
+      };
     };
   };
 }
