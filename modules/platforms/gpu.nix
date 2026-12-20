@@ -115,8 +115,8 @@ in
       # not stable across boots and /dev/dri/by-path/*pci-0000:XX:YY.Z*
       # contains ':' which Aquamarine splits on.
       services.udev.extraRules = ''
-        SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:00:02.0", ATTR{vendor}=="0x8086", SYMLINK+="dri/igpu"
-        SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:01:00.0", ATTR{vendor}=="0x10de", SYMLINK+="dri/nvidia-dgpu"
+        SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:00:02.0", ATTRS{vendor}=="0x8086", SYMLINK+="dri/igpu"
+        SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:01:00.0", ATTRS{vendor}=="0x10de", SYMLINK+="dri/nvidia-dgpu"
       '';
       environment.systemPackages = with pkgs.cudaPackages; [
         cudatoolkit
@@ -157,7 +157,7 @@ in
       ];
 
       services.udev.extraRules = ''
-        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{remove}="1"
+        ACTION=="add", SUBSYSTEM=="pci", ATTRS{vendor}=="0x10de", ATTR{remove}="1"
       '';
     })
   ];
