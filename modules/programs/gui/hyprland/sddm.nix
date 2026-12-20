@@ -62,12 +62,16 @@
       export GSETTINGS_SCHEMA_DIR=${pkgs.gsettings-desktop-schemas}/share/glib-2.0/schemas
     ''
     + lib.optionalString (gpu == "nvidia") ''
-      # Both GPUs, Intel primary. The external HDMI port is wired to the
+      # Both GPUs, NVIDIA primary. The external HDMI port is wired to the
       # NVIDIA dGPU (HDMI-A-2), so pinning only the Intel card left it black:
-      # Aquamarine never opened the NVIDIA DRM device. Colon-free udev
-      # symlinks (see platforms/gpu.nix) instead of cardN/by-path, whose
-      # numbers move and whose names contain ':' separators.
-      export AQ_DRM_DEVICES=/dev/dri/igpu:/dev/dri/nvidia-dgpu
+      # Aquamarine never opened the NVIDIA DRM device. Intel-primary also
+      # fails: multigpu allocations are linear Intel buffers that NVIDIA
+      # scanout rejects (atomic commit EINVAL every frame, connector stays
+      # disabled, monitor shows no signal). NVIDIA-primary makes scanout
+      # native and eDP-1 copies over PRIME. Colon-free udev symlinks (see
+      # platforms/gpu.nix) instead of cardN/by-path, whose numbers move and
+      # whose names contain ':' separators.
+      export AQ_DRM_DEVICES=/dev/dri/nvidia-dgpu:/dev/dri/igpu
       export LIBVA_DRIVER_NAME=nvidia
       export __GLX_VENDOR_LIBRARY_NAME=nvidia
     '';
