@@ -87,8 +87,11 @@ in
           finegrained = true;
         };
 
-        # Hybrid BIOS: Intel iGPU drives the display, NVIDIA is an offload-only
-        # render device.
+        # Hybrid (muxless) BIOS: Intel iGPU drives the internal eDP panel,
+        # NVIDIA dGPU drives the external HDMI port. External monitors
+        # therefore require Hyprland/Aquamarine to open both DRM devices
+        # (see AQ_DRM_DEVICES in hyprland/sddm.nix); PRIME offload still
+        # lets apps render on the NVIDIA from the Intel-primary compositor.
         prime = {
           offload.enable = true;
           offload.enableOffloadCmd = true;
@@ -102,8 +105,19 @@ in
       # initrd refuses pci_pm_freeze (-EIO) during hibernate resume because
       # nothing runs the /proc/driver/nvidia/suspend handshake there, so
       # resume always aborts ("Failed to load image, recovering") and the
-      # machine cold-boots. This is a hybrid Intel+NVIDIA laptop (Intel
-      # drives the display), so early-loading NVIDIA buys nothing.
+      # machine cold-booted. This is unrelated to Hyprland opening the
+      # NVIDIA DRM device in the running system (external HDMI needs it):
+      # there, powerManagement above installs the nvidia-{suspend,resume,
+      # hibernate} systemd services that perform the handshake. Keep
+      # NVIDIA out of the initrd, keep powerManagement.enable = true.
+
+      # Stable, colon-free names for AQ_DRM_DEVICES. cardN numbering is
+      # not stable across boots and /dev/dri/by-path/*pci-0000:XX:YY.Z*
+      # contains ':' which Aquamarine splits on.
+      services.udev.extraRules = ''
+        SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:00:02.0", ATTR{vendor}=="0x8086", SYMLINK+="dri/igpu"
+        SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:01:00.0", ATTR{vendor}=="0x10de", SYMLINK+="dri/nvidia-dgpu"
+      '';
       environment.systemPackages = with pkgs.cudaPackages; [
         cudatoolkit
         cuda_nvcc
